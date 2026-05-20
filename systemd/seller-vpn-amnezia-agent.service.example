@@ -1,0 +1,16 @@
+[Unit]
+Description=Amnezia Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/amnezia-agent
+EnvironmentFile=/etc/amnezia-agent.env
+ExecStart=/usr/bin/env pnpm start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
